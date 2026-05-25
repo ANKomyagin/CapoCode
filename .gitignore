@@ -1,0 +1,66 @@
+# --- Секреты и локальная конфигурация ---
+.env
+.env.*
+!.env.example
+
+# --- CapoCode: локальные данные приложения ---
+.capocode_state/
+capocode.db
+capocode.db-journal
+capocode.db-wal
+capocode.db-shm
+usage_state.json
+
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- IDE / редактор ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project_snapshots/
+project_snapshot.py
+
+# --- ОС ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Логи и временные файлы ---
+*.log
+*.tmp
+*.temp

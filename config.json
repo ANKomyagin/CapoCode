@@ -1,0 +1,55 @@
+{
+    "routing_strategy": "balanced",
+    "strategies_config": {
+        "single_model": "gemini/gemini-3.1-flash-lite",
+        "balanced": {
+            "planning": "gemini/gemini-3.1-flash-lite",
+            "summarization": "gemini/gemini-3.1-flash-lite",
+            "tool_parsing": "gemini/gemini-3.1-flash-lite"
+        },
+        "task_specific": {
+            "planning": "gemini/gemini-3-flash",
+            "coding": "gemini/gemini-2.5-flash",
+            "summarization": "gemini/gemini-3.1-flash-lite",
+            "embeddings": "gemini/gemini-embedding-2"
+        }
+    },
+    "keys": [
+        {
+            "id": "openrouter_free_1",
+            "provider": "openrouter",
+            "env_var": "openrouter_free_1",
+            "type": "free",
+            "priority": 1,
+            "model_limits": {
+                "openrouter/meta-llama/llama-3-8b-instruct": {
+                    "RPM": 1000,
+                    "TPM": 100000,
+                    "RPD": 50
+                }
+            }
+        },
+        {
+            "id": "google_free_1",
+            "provider": "google",
+            "env_var": "google_free_1",
+            "type": "free",
+            "priority": 2,
+            "model_limits": {
+                "gemini/gemini-2.5-flash": {"RPM": 5, "TPM": 250000, "RPD": 20},
+                "gemini/gemini-3.1-flash-lite": {"RPM": 15, "TPM": 250000, "RPD": 500},
+                "gemini/gemini-3.5-flash": {"RPM": 5, "TPM": 250000, "RPD": 20},
+                "gemini/gemini-3-flash": {"RPM": 5, "TPM": 250000, "RPD": 20},
+                "gemini/gemma-4-26b": {"RPM": 15, "TPM": 250000, "RPD": 1500},
+                "gemini/gemini-embedding-2": {"RPM": 100, "TPM": 30000, "RPD": 1000}
+            }
+        }
+    ],
+    "tool_permissions": {
+        "run_terminal_command": "ask",
+        "read_file": "allow",
+        "patch_file": "ask",
+        "semantic_code_search": "allow"
+    },
+    "custom_system_prompt": ""
+}

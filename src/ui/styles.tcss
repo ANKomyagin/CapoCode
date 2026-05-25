@@ -1,0 +1,187 @@
+Screen {
+    layout: vertical;
+    padding: 0;
+}
+
+#main-container {
+    height: 1fr;
+}
+
+#sidebar {
+    width: 30;
+    min-width: 15;
+    dock: left;
+    border-right: solid $primary;
+}
+
+#chat-area {
+    height: 1fr;
+    overflow: auto;
+    padding: 0 1;
+}
+
+.message-row {
+    width: 100%;
+    height: auto;
+}
+
+/* ИСПРАВЛЕННЫЙ БАГ: высота сообщения теперь по контенту, а не на весь экран */
+ChatMessage {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.message-text {
+    width: 1fr;
+    margin: 0 1 1 0;
+    padding: 1;
+}
+
+.user {
+    border-left: thick $success;
+}
+
+.assistant {
+    border-left: thick $accent;
+}
+
+.tool {
+    border-left: thick $warning;
+    opacity: 0.8;
+}
+
+.actions-container {
+    width: auto;
+    height: auto;
+    align: right top;
+}
+
+.action-btn {
+    width: 5;
+    min-width: 5;
+    height: 3;
+    content-align: center middle;
+    background: transparent;
+    color: $text;
+    margin-top: 1;
+}
+
+.action-btn:hover { background: $panel; }
+
+
+.ignored {
+    opacity: 0.4;
+    tint: red 10%;
+}
+
+#input-container {
+    height: auto;
+    dock: bottom;
+    border-top: solid $primary;
+    padding: 1;
+}
+
+/* Настройки нашего многострочного поля */
+CapoTextArea {
+    min-height: 3;
+    height: auto;
+    max-height: 10; /* Растягивается до 10 строк, дальше скроллится */
+    border: none;
+    background: $surface;
+}
+
+#input-container Horizontal {
+    height: auto;
+}
+
+#chat-input {
+    width: 1fr;
+}
+
+.send-btn {
+    width: 9;
+    height: 3;
+
+    margin-left: 1;
+
+    content-align: center middle;
+
+    background: $panel;
+    color: $text;
+}
+
+.send-btn:hover {
+    background: $accent;
+}
+
+#status-bar {
+    width: 100%;
+    height: 1;
+    background: $panel;
+    color: $secondary;
+    padding: 0 1;
+    content-align: center middle;
+    text-style: bold;
+}
+
+.sidebar-header {
+    padding: 1;
+    background: $surface;
+    text-style: bold;
+    border-bottom: solid $primary;
+}
+
+#file-tree {
+    height: 1fr;   /* Дерево файлов занимает половину */
+}
+
+#chat-list {
+    height: 1fr;
+    min-height: 5;
+    border-top: solid $primary;
+}
+
+/* --- НОВЫЙ ДИЗАЙН: ТРИ КОЛОНКИ --- */
+#sidebar {
+    width: 25;
+    min-width: 15;
+    height: 1fr;
+    dock: left;
+    border-right: solid $primary;
+}
+
+#editor-area {
+    width: 2fr;
+    height: 1fr;
+    border-right: solid $primary;
+}
+
+#chat-container {
+    width: 1fr;
+    min-width: 40;
+    height: 1fr;
+}
+
+#chat-container #chat-area {
+    height: 1fr;
+    overflow: auto;
+    padding: 0 1;
+}
+
+#editor-tabs {
+    height: 1fr;
+}
+
+#editor-tabs Tab {
+    padding: 0 1;
+}
+
+#thought-block {
+    display: none;
+    border: none;
+    background: transparent;
+    opacity: 0.6;
+    margin-bottom: 1;
+}
